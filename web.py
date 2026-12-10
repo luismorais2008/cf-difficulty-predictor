@@ -52,6 +52,8 @@ go.onclick = async () => {
 
 
 class Handler(BaseHTTPRequestHandler):
+    timeout = 30      # seconds a client may take to send its request
+
     def send(self, code, body, kind):
         data = body.encode('utf-8')
         self.send_response(code)
@@ -77,7 +79,7 @@ class Handler(BaseHTTPRequestHandler):
             n = int(self.headers.get('Content-Length', ''))
         except ValueError:
             return self.answer(411, error='Content-Length is required.')
-        if n > 4 * (MAX_STATEMENT + MAX_SOLUTION) + 1000:
+        if n < 0 or n > 4 * (MAX_STATEMENT + MAX_SOLUTION) + 1000:
             self.close_connection = True
             return self.answer(413, error='The text is too long.')
         try:
