@@ -48,7 +48,7 @@ def parse(text):
     """The three marks in the model's answer, or None."""
     v = []
     for m in MARKS:
-        g = re.search(r'"%s"\s*:\s*"?(\d+)' % m, text)
+        g = re.search(r'"%s"\s*:\s*"?(\d+)(?![\d.])' % m, text)
         if not g or not 1 <= int(g.group(1)) <= 10:
             return None
         v.append(int(g.group(1)))
@@ -153,7 +153,8 @@ with gr.Blocks(title='Codeforces difficulty predictor') as demo:
         st = gr.Textbox(label='Statement', lines=10)
         so = gr.Textbox(label='Solution', lines=10)
         out = gr.Markdown()
-        gr.Button('Estimate rating', variant='primary').click(predict, [st, so], out, api_name='predict')
+        gr.Button('Estimate rating', variant='primary').click(lambda: '', None, out, api_name=False).then(
+            predict, [st, so], out, api_name='predict')
     with gr.Tab('Convert marks'):
         gr.Markdown('No model: type the three marks yourself.')
         with gr.Row():
