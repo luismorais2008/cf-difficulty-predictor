@@ -59,17 +59,25 @@ The model takes under a second per problem on a GPU and about 20 seconds on a CP
 | `score_all.py` | marks every usable problem of the dataset; produced `scores_all.csv` |
 | `scores_all.csv` | the marks of 6,190 problems (`id`, `idea`, `knowledge`, `implementation`) |
 | `pilot.py`, `pilot2.py` | the two pilots that chose the prompt and the model, with their results in `pilot_scores.csv` and `pilot2_scores.csv` |
-| `space/` | a Hugging Face Space (Gradio, ZeroGPU) with the same predictor as a web page; see below |
+| `web.py` | the same as a small web page; see below |
 | `examples/` | one statement and tutorial to try |
 | `cf-difficulty-dataset/` | the problems: statement, tutorial, rating and tags; see its own README |
 
-## Web demo (Hugging Face Space)
+## Web page
 
-`space/` holds a Gradio app for a free ZeroGPU Space. To publish it, create a Space with the Gradio SDK and ZeroGPU hardware and upload the five files of `space/` to it.
+```
+.venv/bin/python web.py --port 8000
+```
 
-The Space cannot use Ollama, so it runs the original weights (`google/gemma-4-12B-it`) with Transformers, while the conversion was fitted to marks from Ollama's 4-bit build. The marks can therefore differ. The tab "Check against Ollama" marks a fixed sample of 150 problems from 2024 on (`space/check_sample.jsonl`) and reports the difference.
+This serves a page at `http://127.0.0.1:8000` with two text boxes (statement, solution) that prints the same lines as `predict.py`. It listens on this computer only, marks one problem at a time and refuses texts over 8,000 and 12,000 characters.
 
-`space/scored.csv` is `scores_all.csv` joined with the rating and year of each problem.
+To let other people use it, put a tunnel in front of the page, for example a Cloudflare quick tunnel:
+
+```
+cloudflared tunnel --url http://127.0.0.1:8000
+```
+
+`cloudflared` prints a public `https://....trycloudflare.com` address that lasts until it stops. Point the tunnel at the page's port, never at Ollama's (11434): Ollama's API has no login. Anyone with the address can use your CPU or GPU, and the page only works while the computer is awake.
 
 ## Data sources and licences
 
