@@ -59,8 +59,25 @@ The model takes under a second per problem on a GPU and about 20 seconds on a CP
 | `score_all.py` | marks every usable problem of the dataset; produced `scores_all.csv` |
 | `scores_all.csv` | the marks of 6,190 problems (`id`, `idea`, `knowledge`, `implementation`) |
 | `pilot.py`, `pilot2.py` | the two pilots that chose the prompt and the model, with their results in `pilot_scores.csv` and `pilot2_scores.csv` |
+| `web.py` | the same as a small web page; see below |
 | `examples/` | one statement and tutorial to try |
 | `cf-difficulty-dataset/` | the problems: statement, tutorial, rating and tags; see its own README |
+
+## Web page
+
+```
+.venv/bin/python web.py --port 8000
+```
+
+This serves a page at `http://127.0.0.1:8000` with two text boxes (statement, solution) that prints the same lines as `predict.py`. It listens on this computer only, marks one problem at a time and refuses texts over 8,000 and 12,000 characters.
+
+To let other people use it, put a tunnel in front of the page, for example a Cloudflare quick tunnel:
+
+```
+cloudflared tunnel --url http://127.0.0.1:8000
+```
+
+`cloudflared` prints a public `https://....trycloudflare.com` address that lasts until it stops. Point the tunnel at the page's port, never at Ollama's (11434): Ollama's API has no login. Anyone with the address can use your CPU or GPU, and the page only works while the computer is awake.
 
 ## Data sources and licences
 
