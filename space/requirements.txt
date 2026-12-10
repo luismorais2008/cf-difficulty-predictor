@@ -1,5 +1,6 @@
 transformers>=5.0
 torch
+torchvision
 accelerate
 pandas
 numpy
