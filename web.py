@@ -30,9 +30,9 @@ model gives three marks from 1 to 10, and a straight line fitted to rated Codefo
 into a rating. A single estimate is off by about 280 points on average.
 <a href="https://github.com/luismorais2008/cf-difficulty-predictor">Code, data and limits</a></p>
 <label for="st">Statement <small>(up to %d characters)</small></label>
-<textarea id="st" rows="10" maxlength="%d"></textarea>
+<textarea id="st" rows="10"></textarea>
 <label for="so">Solution <small>(up to %d characters)</small></label>
-<textarea id="so" rows="10" maxlength="%d"></textarea>
+<textarea id="so" rows="10"></textarea>
 <button id="go">Estimate rating</button>
 <pre id="out"></pre>
 <script>
@@ -48,7 +48,7 @@ go.onclick = async () => {
   } catch (e) { out.textContent = 'Error: ' + e; }
   go.disabled = false;
 };
-</script></body></html>''' % (MAX_STATEMENT, MAX_STATEMENT, MAX_SOLUTION, MAX_SOLUTION)
+</script></body></html>''' % (MAX_STATEMENT, MAX_SOLUTION)
 
 
 class Handler(BaseHTTPRequestHandler):
