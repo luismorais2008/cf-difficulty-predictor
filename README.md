@@ -59,8 +59,17 @@ The model takes under a second per problem on a GPU and about 20 seconds on a CP
 | `score_all.py` | marks every usable problem of the dataset; produced `scores_all.csv` |
 | `scores_all.csv` | the marks of 6,190 problems (`id`, `idea`, `knowledge`, `implementation`) |
 | `pilot.py`, `pilot2.py` | the two pilots that chose the prompt and the model, with their results in `pilot_scores.csv` and `pilot2_scores.csv` |
+| `space/` | a Hugging Face Space (Gradio, ZeroGPU) with the same predictor as a web page; see below |
 | `examples/` | one statement and tutorial to try |
 | `cf-difficulty-dataset/` | the problems: statement, tutorial, rating and tags; see its own README |
+
+## Web demo (Hugging Face Space)
+
+`space/` holds a Gradio app for a free ZeroGPU Space. To publish it, create a Space with the Gradio SDK and ZeroGPU hardware and upload the five files of `space/` to it.
+
+The Space cannot use Ollama, so it runs the original weights (`google/gemma-4-12B-it`) with Transformers, while the conversion was fitted to marks from Ollama's 4-bit build. The marks can therefore differ. The tab "Check against Ollama" marks a fixed sample of 150 problems from 2024 on (`space/check_sample.jsonl`) and reports the difference.
+
+`space/scored.csv` is `scores_all.csv` joined with the rating and year of each problem.
 
 ## Data sources and licences
 
