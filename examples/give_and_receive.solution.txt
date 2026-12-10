@@ -1,0 +1,5 @@
+Let $S$ be the sum of all $a_i$ and $M$ the maximum. The items given by the person with the maximum must all be received by other people, who can receive $S - M$ items in total, so a plan can exist only if $M \le S - M$. We show this is also sufficient.
+
+Write a row of $S$ items in which person $0$ owns the first $a_0$ positions, person $1$ the next $a_1$ positions, and so on, so each person owns a contiguous block. Let the owner of position $k$ give one item to the owner of position $(k + M) \bmod S$. Every position gives once and is the target once, so person $i$ gives $a_i$ items and receives $a_i$ items. No person gives to themselves: a block has at most $M$ positions, and the target is $M$ positions ahead and $S - M \ge M$ positions behind, so it lies outside the block. Finally merge equal pairs $(u, v)$ by counting them to obtain $c$.
+
+Note that the greedy that repeatedly lets two people exchange items with each other is wrong, for example on $a = [1, 1, 1]$, where a cycle of three people is required. Complexity $O(S)$.

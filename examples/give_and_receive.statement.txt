@@ -1,0 +1,7 @@
+There are $n$ people, numbered from $0$ to $n-1$. You are given a list of non-negative integers $a_0, a_1, \ldots, a_{n-1}$. Person $i$ has to give exactly $a_i$ items in total and has to receive exactly $a_i$ items in total. Nobody can give items to themselves.
+
+A plan is a list of triples $(u, v, c)$ with $u \ne v$ and $c \ge 1$, meaning that person $u$ gives $c$ items to person $v$. Find any plan in which every person $i$ gives exactly $a_i$ items and receives exactly $a_i$ items, or report that no such plan exists.
+
+Input: A list of $n$ integers $a_0, \ldots, a_{n-1}$ ($1 \le n \le 100$, $0 \le a_i \le 100$).
+
+Output: Any valid plan as a list of triples $(u, v, c)$, or a report that it is impossible. If there are several valid plans, any of them is accepted.
